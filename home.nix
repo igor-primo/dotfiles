@@ -24,8 +24,8 @@
     lazygit # The glorious git frontend
     gitui # Another one
     btop # The glorious terminal system monitor
-    #(nerdfonts.override { fonts = [ "Inconsolata" ]; })# The glorious font
-    #mpv                                                # ???
+    nerd-fonts.inconsolata
+    nerd-fonts.jetbrains-mono
     strace # Handy for debugging native bins
     inotify-tools # Handy for creating feedback loops when lsp is not possible
     gdb # The trad native debugger
@@ -45,7 +45,7 @@
     elinks # Sane browser
     w3m # Sane browser
     universal-ctags
-    #fourmolu #too old
+    fourmolu #too old
     #gnucash
     kubectl
     awscli2
@@ -63,37 +63,21 @@
     actionlint
     calcurse
     newsboat
-    #pipe-viewer
     xbanish
     flameshot
     picom
-    #fish # managed by programs.fish below
     inputs.nixvim.packages."x86_64-linux".default
+    inputs.llm-agents.packages."x86_64-linux".openspec
     hledger
     darkhttpd
     libwebp
-    nodejs_24
     kmonad
     zathura
-
-    # Hyprland / Wayland (For the time being managed by distribution)
-    #hyprland
-    #waybar
-    #kitty
-    #wofi
-    #hyprpaper
-    #hyprlock
-    #hypridle
-    hyprshot
-    #wlsunset
+    git-annex
+    universal-ctags
+    sqlite
+    darkhttpd
   ];
-
-  #imports = [ ./zsh.nix ];
-
-  # Install dijo
-  # Install wasp
-  # Install x-cmd
-  # Install base16
 
   home.file = {
     ".tmux.conf".source = dotfiles/tmux.conf;
@@ -106,7 +90,7 @@
     ".config/waybar".source = dotfiles/waybar;
     ".config/wofi".source = dotfiles/wofi;
 
-    ".gitconfig".source = dotfiles/gitconfig;
+    #".gitconfig".source = dotfiles/gitconfig;
     ".gitignore_global".source = dotfiles/gitignore_global;
 
     ".scripts/install-manual.sh".source = dotfiles/install-manual.sh;
@@ -144,6 +128,7 @@
       f = "fg";
       eza = "eza --long --header --git --reverse --sort=size --icons=always";
       tree = "eza --long --header --git --reverse --sort=size --tree --icons=always";
+      e = "emacs -nw";
       y = "yazi";
       n = "nvim";
       t = "tmux";
@@ -156,11 +141,19 @@
     };
     plugins = [
       { name = "fzf-fish"; src = pkgs.fishPlugins.fzf-fish.src; }
+      { name = "done"; src = pkgs.fishPlugins.done.src; }
     ];
     interactiveShellInit = ''
       ${pkgs.zoxide}/bin/zoxide init fish | source
     '';
   };
+
+  programs.nix-your-shell = {
+    enable = true;
+    enableFishIntegration = true;
+  };
+
+  fonts.fontconfig.enable = true;
 
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;

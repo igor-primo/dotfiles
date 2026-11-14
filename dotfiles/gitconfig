@@ -4,3 +4,7 @@
 	excludesfile = /home/igor/.gitignore_global
 [diff]
   tool = nvimdiff
+[submodule]
+    recurse = true
+[diff]
+    submodule = log
