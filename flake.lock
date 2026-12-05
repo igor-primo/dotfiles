@@ -284,11 +284,11 @@
         "nixvim": "nixvim_2"
       },
       "locked": {
-        "lastModified": 1793474916,
-        "narHash": "sha256-3j/+Rdt8M9nFNFgb7gHwVSc4HMJXv5aTvbOws0hbtnc=",
+        "lastModified": 1796476451,
+        "narHash": "sha256-uDQzQkIdqIeqUESQKemJddyUDRDg7+VjGxSVyY7nfyI=",
         "owner": "igor-primo",
         "repo": "nixvim",
-        "rev": "8c2b19b71bc91978317f0f4d7efa2a5675f51d1c",
+        "rev": "a594e4bd30b2812aa10974c0c1278698e7ccf912",
         "type": "github"
       },
       "original": {
