@@ -77,6 +77,7 @@
     universal-ctags
     sqlite
     darkhttpd
+    lazysql
   ];
 
   home.file = {
